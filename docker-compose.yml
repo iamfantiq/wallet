@@ -1,0 +1,12 @@
+# Local PostgreSQL only. Creates the same databases the README commands expect.
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: cards
+      POSTGRES_PASSWORD: cards
+      POSTGRES_DB: cards_dev
+    ports: ['127.0.0.1:5432:5432']
+    volumes: ['cards-db:/var/lib/postgresql/data']
+volumes:
+  cards-db:

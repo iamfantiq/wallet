@@ -1,0 +1,20 @@
+node_modules
+.next
+out
+coverage
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.*
+!.env.example
+/var
+test-results
+playwright-report
+# Signing material and issued passes must never be committed
+*.pem
+*.p12
+*.key
+*.cer
+*.csr
+*.pkpass
+service-account*.json
