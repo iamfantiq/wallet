@@ -19,6 +19,7 @@
     "db:migrate": "node --env-file-if-exists=.env.local --import tsx scripts/migrate.ts up",
     "db:rollback": "node --env-file-if-exists=.env.local --import tsx scripts/migrate.ts down",
     "db:seed": "node --env-file-if-exists=.env.local --import tsx scripts/seed.ts",
+    "staff": "node --env-file-if-exists=.env.local --import tsx scripts/staff.ts",
     "worker": "node --env-file-if-exists=.env.local --import tsx scripts/worker.ts",
     "reconcile": "node --env-file-if-exists=.env.local --import tsx scripts/reconcile.ts",
     "import:memberships": "node --env-file-if-exists=.env.local --import tsx scripts/import-memberships.ts",

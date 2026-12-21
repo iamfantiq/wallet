@@ -7,7 +7,7 @@ import { reservations } from '../reservations';
 import { normalizeEmail, requirePermission, type StaffSession } from '../auth/sessions';
 import type { Lang, Membership } from '../ports/reservations';
 import { issueCredential } from './credentials';
-import { audit, changed, once, record, SYSTEM, type Actor } from './ledger';
+import { audit, changed, enqueue, once, record, SYSTEM, type Actor } from './ledger';
 import { toSnapshot, type ProductSnapshot } from './model';
 import { scheduleDelivery } from './deliveries';
 
@@ -101,7 +101,23 @@ export async function cardForMembership(
     reason: opts.reason ?? null,
     details: { origin: opts.origin, startsAt: m.current.startsAt, endsAt: m.current.endsAt },
   });
+  await refreshAt(tx, row.id, m.current.startsAt);
   return row.id;
+}
+/** A period can begin without anyone touching the card. This makes the installed passes show it. */
+async function refreshAt(tx: Tx, cardId: string, at: Date) {
+  if (at > new Date()) await enqueue(tx, 'card_refresh', { cardId }, { runAt: at });
+}
+
+/**
+ * Hook for the booking system: call it in the transaction that uses, returns or corrects a visit, or
+ * renews a membership, outside this module. It only queues work, so it takes no lock on the card.
+ */
+export async function membershipChanged(tx: Tx, membershipRef: string): Promise<void> {
+  const card = await maybe<{ id: string }>(tx, 'select id from cards.cards where entitlement_ref = $1', [
+    membershipRef,
+  ]);
+  if (card) await enqueue(tx, 'card_refresh', { cardId: card.id });
 }
 
 /**
@@ -349,6 +365,7 @@ export async function renewMembership(
         reason: input.basis.type === 'complimentary' ? input.basis.reason : undefined,
         details: { startsAt: period.startsAt, endsAt: period.endsAt },
       });
+      await refreshAt(tx, cardId, period.startsAt);
       await audit(tx, actor, 'card.renew', cardId, { receipt: op.receipt });
       await changed(tx, cardId);
       return { cardId, receipt: op.receipt, startsAt: period.startsAt, endsAt: period.endsAt };

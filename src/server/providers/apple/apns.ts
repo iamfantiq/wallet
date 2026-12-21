@@ -6,8 +6,12 @@ export type PushResult = 'sent' | 'gone' | 'retry';
 export interface Pusher {
   push(passType: string, tokens: string[]): Promise<PushResult[]>;
 }
-/** Reasons after which Apple will never accept this token again. Everything else is retried. */
-const GONE = new Set(['BadDeviceToken', 'Unregistered', 'DeviceTokenNotForTopic', 'ExpiredToken']);
+/**
+ * Reasons after which Apple will never accept this token again. Everything else is retried.
+ * DeviceTokenNotForTopic is not one of them: it means the wrong certificate, and treating it as final
+ * would unregister every phone after one configuration mistake.
+ */
+const GONE = new Set(['BadDeviceToken', 'Unregistered', 'ExpiredToken']);
 
 /**
  * Pass updates use Apple's production push service, the pass certificate, the pass type as topic and an

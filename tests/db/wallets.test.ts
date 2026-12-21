@@ -13,7 +13,9 @@ import { overrideEnv } from '@/config/env';
 import { many, closePool, one, pool, transaction } from '@/server/db';
 import { cardAction } from '@/server/cards/manage';
 import { changed } from '@/server/cards/ledger';
-import { issueCard } from '@/server/cards/issue';
+import { issueCard, membershipChanged, renewMembership } from '@/server/cards/issue';
+import { fixtureBookWithMembership } from '@/server/fixture/reservations';
+import { addDays } from '@/lib/time';
 import { health, reconcile } from '@/server/cards/health';
 import { runJobs } from '@/server/jobs';
 import { setPusher, pusher, type PushResult } from '@/server/providers/apple/apns';
@@ -38,6 +40,7 @@ import {
   passJson,
   reset,
   staff,
+  today,
   unzip,
   visit,
 } from '../support/kit';
@@ -301,6 +304,50 @@ describe('19: push updates', () => {
     } finally {
       overrideEnv({ APPLE_APNS_ENABLED: false });
     }
+  });
+});
+
+describe('changes made elsewhere', () => {
+  const pushes = () => {
+    const seen: string[] = [];
+    setPusher({
+      async push(_t, tokens) {
+        seen.push(...tokens);
+        return tokens.map(() => 'sent');
+      },
+    });
+    return seen;
+  };
+  it('a visit used by the booking system reaches the installed pass', async () => {
+    const m = await member();
+    const p = await installed(m);
+    await runJobs();
+    const seen = pushes();
+    const b = await booking(m.session);
+    await transaction(async (tx) => {
+      await fixtureBookWithMembership(tx, b, m.membershipRef);
+      await membershipChanged(tx, m.membershipRef);
+    });
+    await runJobs();
+    expect(seen).toHaveLength(1);
+    expect((await updatedSerials({ device: p.device, passType: T, since: null }))?.serialNumbers).toEqual([p.serial]);
+  });
+  it('a renewed period shows up on the day it begins', async () => {
+    const m = await member();
+    await installed(m);
+    await renewMembership(
+      await staff('manager'),
+      m.cardId,
+      { startDate: addDays(today(), 60), basis: { type: 'sale', reference: 'R-60' } },
+      key(),
+    );
+    await runJobs();
+    const seen = pushes();
+    await runJobs();
+    expect(seen).toHaveLength(0);
+    await pool().query(`update cards.outbox set run_at = now() where kind = 'card_refresh' and done_at is null`);
+    await runJobs();
+    expect(seen).toHaveLength(1);
   });
 });
 

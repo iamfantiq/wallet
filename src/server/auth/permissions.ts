@@ -32,7 +32,7 @@ const ROLES: Record<'reception' | 'manager', Permission[]> = {
     'cards.reports',
   ],
 };
-const GRANTABLE = new Set<string>(['cards.adjust', 'cards.batch', 'cards.refund', 'cards.export']);
+export const GRANTABLE = new Set<string>(['cards.adjust', 'cards.batch', 'cards.refund', 'cards.export']);
 
 export function permissionsOf(role: 'reception' | 'manager', extra: string[]): Set<Permission> {
   // A grant widens a manager only. A grant left on a reception account has no effect.

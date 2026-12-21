@@ -3,6 +3,7 @@ import { digest, keyedDigest } from '@/lib/crypto';
 import { log, safeError } from '@/lib/log';
 import { many, maybe, one, pool, transaction } from '../db';
 import { processPaymentEvent } from '../cards/gifts';
+import { changed } from '../cards/ledger';
 import { loadCard } from '../cards/model';
 import { mailer, type Mail } from '../providers/mail';
 import { giftMail, membershipMail, receiptMail } from '../mail/templates';
@@ -64,6 +65,11 @@ async function handle(job: Job): Promise<void> {
   switch (job.kind) {
     case 'wallet_sync':
       return syncWallet(job.payload.passId!);
+    case 'card_refresh':
+      return transaction(async (tx) => {
+        await tx.query('select 1 from cards.cards where id = $1 for update', [job.payload.cardId]);
+        await changed(tx, job.payload.cardId!);
+      });
     case 'delivery':
       return deliver(job.payload.deliveryId!);
     case 'payment_event':

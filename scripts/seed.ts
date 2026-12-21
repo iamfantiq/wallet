@@ -5,9 +5,10 @@ import { addBooking, addCustomer, seedCatalogue, seedStaff } from '@/server/fixt
 import { periodFor } from '@/server/cards/issue';
 import { localDate } from '@/lib/time';
 
-/** Local walkthrough data. Refuses to run anywhere else. */
+/** Walkthrough data for the stand-in booking system. Refuses to run in production or with a real adapter. */
 async function main() {
-  if (!isLocal() || env().RESERVATIONS_ADAPTER !== 'fixture') throw new Error('Seeding is only for local development');
+  if (env().APP_ENV === 'production' || env().RESERVATIONS_ADAPTER !== 'fixture')
+    throw new Error('Seeding needs RESERVATIONS_ADAPTER=fixture outside production');
   const v = env().ARENA_VENUE_ID;
   await transaction(async (tx) => {
     await seedCatalogue(tx);
@@ -44,7 +45,7 @@ async function main() {
   console.log(
     'Seeded. Staff: reception@example.test, manager@example.test. Customers: anna@example.test, janis@example.test.',
   );
-  console.log('Sign-in codes arrive at /dev/mail.');
+  if (isLocal()) console.log('Sign-in codes arrive at /dev/mail.');
 }
 main()
   .catch((e) => {
