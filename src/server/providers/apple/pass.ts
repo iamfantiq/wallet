@@ -3,10 +3,11 @@ import { join } from 'node:path';
 import { PKPass } from 'passkit-generator';
 import { env } from '@/config/env';
 import { unseal } from '@/lib/crypto';
+import { THEMES } from '@/lib/themes';
 import { centsToDecimal } from '@/lib/money';
 import { formatLastDay } from '@/i18n/format';
 import { offsetIso } from '@/lib/time';
-import { coversText, TEXT, THEMES, type PassContent } from '../content';
+import { coversText, TEXT, type PassContent } from '../content';
 
 export type AppleKind = 'membership' | 'gift';
 export const APPLE_MIME = 'application/vnd.apple.pkpass';

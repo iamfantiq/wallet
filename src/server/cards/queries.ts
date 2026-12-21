@@ -137,6 +137,7 @@ export async function cardForStaff(staff: StaffSession, cardId: string) {
     return {
       ...cardFacts(c),
       origin: c.row.origin,
+      claimed: c.row.state !== 'unclaimed',
       createdAt: c.row.created_at,
       // Full contact details only for people who issue and resend cards.
       holder: detailed && customer ? { name: customer.name, email: customer.email } : h,

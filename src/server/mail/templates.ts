@@ -159,7 +159,11 @@ export const receiptMail = (
             `Saņēmējs ${d.recipient} e-pastu saņems ${formatDateTime(d.deliverAt, l)} (Rīgas laiks).`,
             `${d.recipient} will get the email on ${formatDateTime(d.deliverAt, l)} (Riga time).`,
           )
-        : L(l, `Saņēmējam ${d.recipient} nosūtījām atsevišķu e-pastu.`, `We sent ${d.recipient} a separate email.`),
+        : L(
+            l,
+            `Dāvanu nosūtām atsevišķā e-pastā. Saņēmējs: ${d.recipient}.`,
+            `The gift goes out in a separate email to ${d.recipient}.`,
+          ),
     ],
     button: { label: L(l, 'Skatīt pasūtījumu', 'View the order'), url: url(l, `/gifts/orders/${d.orderId}`) },
     after: L(

@@ -106,7 +106,7 @@ export async function startCheckout(input: OrderInput, buyerToken: string, key: 
 }
 
 async function openCheckout(order: OrderRow): Promise<{ orderId: string; url: string }> {
-  if (order.payment_state !== 'pending') fail('NOT_ALLOWED_NOW', { reason: order.payment_state });
+  if (order.payment_state !== 'pending') fail('NOT_ALLOWED_NOW', { reason: order.payment_state, orderId: order.id });
   const open = await maybe<{ session_ref: string; url: string }>(
     pool(),
     `select session_ref, url from cards.checkout_sessions where order_id = $1 and state = 'open' order by created_at desc limit 1`,

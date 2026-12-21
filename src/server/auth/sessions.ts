@@ -80,7 +80,16 @@ export async function signIn(kind: 'customer' | 'staff', rawEmail: string, code:
       staffId = (
         await one<{ id: string }>(tx, 'select id from cards.staff where email = $1 and disabled_at is null', [email])
       ).id;
-    else customerRef = (await reservations().ensureCustomer(tx, { email, name: email.split('@')[0]! })).ref;
+    else {
+      // A first sign-in often comes from a gift, which already says who it is for.
+      const gift = await maybe<{ recipient_name: string }>(
+        tx,
+        'select recipient_name from cards.gift_claims where recipient_email = $1 and claimed_at is null order by card_id limit 1',
+        [email],
+      );
+      const name = gift?.recipient_name ?? email.split('@')[0]!;
+      customerRef = (await reservations().ensureCustomer(tx, { email, name })).ref;
+    }
     await tx.query(
       `insert into cards.sessions (token_digest, kind, customer_ref, staff_id, email, expires_at)
        values ($1,$2,$3,$4,$5, now() + $6::interval)`,

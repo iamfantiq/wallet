@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { env } from '@/config/env';
 import { fail } from '@/lib/errors';
 import { many, maybe, one, transaction, type Tx } from '../db';
 import { reservations } from '../reservations';

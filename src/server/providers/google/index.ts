@@ -4,6 +4,7 @@ import { importPKCS8, SignJWT } from 'jose';
 import { env } from '@/config/env';
 import { fail } from '@/lib/errors';
 import { log } from '@/lib/log';
+import { THEMES } from '@/lib/themes';
 import { centsToMicros } from '@/lib/money';
 import { formatLastDay } from '@/i18n/format';
 import { offsetIso } from '@/lib/time';
@@ -11,7 +12,7 @@ import { limit } from '../../rate-limit';
 import { maybe, one, pool, transaction } from '../../db';
 import type { CustomerSession } from '../../auth/sessions';
 import { ownedCard } from '../../cards/queries';
-import { coversText, passContent, TEXT, THEMES, type PassContent, type WalletPass } from '../content';
+import { coversText, passContent, TEXT, type PassContent, type WalletPass } from '../content';
 
 /** Field names follow Google's published v1 types (@googleapis/walletobjects). */
 type Resource = 'genericObject' | 'giftCardObject' | 'genericClass' | 'giftCardClass';

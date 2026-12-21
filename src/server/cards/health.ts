@@ -7,7 +7,17 @@ import { appleCertificates, applePassType } from '../providers/apple/pass';
 
 /** Counts only: safe to send to any monitoring system. */
 export async function health() {
-  const q = await one<Record<string, number>>(
+  const q = await one<
+    Record<
+      | 'due'
+      | 'oldest_due_seconds'
+      | 'gave_up'
+      | 'rejected_payment_events'
+      | 'payments_to_review'
+      | 'failed_wallet_updates',
+      number
+    >
+  >(
     pool(),
     `select
        (select count(*) from cards.outbox where done_at is null and failed_at is null and run_at <= now())::int as due,
@@ -37,7 +47,7 @@ export async function health() {
     signing !== 'broken' &&
     !q.gave_up &&
     !q.rejected_payment_events &&
-    (q.oldest_due_seconds ?? 0) < 900 &&
+    q.oldest_due_seconds < 900 &&
     (certificateDaysLeft ?? 99) > 30;
   return { ok, ...q, signing, certificateDaysLeft };
 }
