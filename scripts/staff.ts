@@ -38,7 +38,8 @@ async function main() {
     (command === 'add' &&
       values.name &&
       ['reception', 'manager'].includes(values.role ?? '') &&
-      grants.every((g) => GRANTABLE.has(g)));
+      grants.every((g) => GRANTABLE.has(g)) &&
+      (values.role === 'manager' || !grants.length));
   if (!email || !/^[^\s@]+@[^\s@]+$/.test(email) || !valid) throw new Error(USAGE);
   await transaction(async (tx) => {
     const r =
@@ -53,7 +54,9 @@ async function main() {
             email,
           ]);
     if (!r.rows[0]) throw new Error('No staff account with that email');
-    await tx.query('update cards.sessions set revoked_at = now() where staff_id = $1 and revoked_at is null', [r.rows[0].id]);
+    await tx.query('update cards.sessions set revoked_at = now() where staff_id = $1 and revoked_at is null', [
+      r.rows[0].id,
+    ]);
     await tx.query(
       `insert into cards.audit_log (actor_kind, actor_id, action, details) values ('system', 'cli', $1, $2)`,
       [`staff.${command}`, JSON.stringify({ staffId: r.rows[0].id, role: values.role, grants })],

@@ -37,8 +37,9 @@ for (const ref of refs) {
       ]++;
     });
   } catch (e) {
-    if (e instanceof AppError && e.code === 'NOT_FOUND') count.missing++;
-    else throw e;
+    if (!(e instanceof AppError && e.code === 'NOT_FOUND')) throw e;
+    count.missing++;
+    console.log(`Not found: ${ref}`);
   }
 }
 console.log(apply ? 'Applied:' : 'Dry run (add --apply to create):', count);
