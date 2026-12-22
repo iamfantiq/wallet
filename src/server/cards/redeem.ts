@@ -9,7 +9,7 @@ import { reservations } from '../reservations';
 import { mailer } from '../providers/mail';
 import { ownerCodeMail } from '../mail/templates';
 import { requirePermission, type CustomerSession, type StaffSession } from '../auth/sessions';
-import type { Booking } from '../ports/reservations';
+import type { Booking, Court } from '../ports/reservations';
 import { cardIdForQr } from './credentials';
 import { lineText, staffActor } from './issue';
 import { audit, changed, moveGiftBalance, once, record } from './ledger';
@@ -26,7 +26,7 @@ export interface DeskSale {
   venue_id: string;
   customer_ref: string | null;
   description: string;
-  court: 'M' | 'XL' | null;
+  court: Court | null;
   minutes: number | null;
   amount_cents: number;
   gift_paid_cents: number;
@@ -153,7 +153,7 @@ export const deskSaleInput = z.discriminatedUnion('kind', [
   z.object({
     kind: z.literal('visit'),
     cardId: z.uuid(),
-    court: z.enum(['M', 'XL']),
+    court: z.enum(['M', 'XL', '3X3']),
     minutes: z.number().int().min(30).max(240),
   }),
   z.object({

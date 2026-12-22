@@ -26,7 +26,8 @@ const schema = z.object({
   ARENA_LONGITUDE: z.coerce.number().min(-180).max(180).optional(),
   ISSUER_NAME: z.string().default('ProBaller Arena'),
   SUPPORT_URL: z.url().default('https://proballer.lv'),
-  BOOKING_URL: z.url().default('https://proballer.lv/lv/book'),
+  // {locale} becomes lv or en
+  BOOKING_URL: z.url().default('https://proballer.lv/{locale}/book'),
 
   DATABASE_URL: z.string().min(1),
   /** Encrypts values that must be read back (QR tokens, Apple update tokens, push tokens). */
@@ -170,6 +171,7 @@ let cached: Env | undefined;
 export function env(): Env {
   return (cached ??= parseEnv(process.env));
 }
+export const bookingUrl = (l: 'lv' | 'en') => env().BOOKING_URL.replace('{locale}', l);
 /** Tests change switches at runtime. */
 export function overrideEnv(patch: Partial<Env>): void {
   cached = { ...env(), ...patch };

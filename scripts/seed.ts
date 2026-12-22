@@ -30,14 +30,14 @@ async function main() {
         purchaseRef: 'seed-janis',
       });
     await addBooking(tx, v, { ref: 'B-1001', customerRef: anna, hour: 18 });
-    await addBooking(tx, v, { ref: 'B-1002', customerRef: anna, court: 'XL', hour: 19, priceCents: 3500 });
+    await addBooking(tx, v, { ref: 'B-1002', customerRef: anna, court: 'XL', hour: 19, priceCents: 3200 });
     await addBooking(tx, v, {
       ref: 'B-1003',
       customerRef: janis,
       court: 'XL',
       hour: 20,
       minutes: 90,
-      priceCents: 5200,
+      priceCents: 3700,
       xlOffered: true,
     });
     await addBooking(tx, v, { ref: 'B-1004', customerRef: janis, hour: 21, priceCents: 2200, kind: 'group_training' });

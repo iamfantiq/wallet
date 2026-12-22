@@ -137,7 +137,7 @@ create table cards.desk_sales (
   venue_id      text not null,
   customer_ref  text,
   description   text not null,
-  court         text check (court in ('M','XL')),
+  court         text check (court in ('M','XL','3X3')),
   minutes       integer check (minutes > 0),
   amount_cents  integer not null default 0 check (amount_cents >= 0),
   gift_paid_cents integer not null default 0 check (gift_paid_cents >= 0 and gift_paid_cents <= amount_cents),

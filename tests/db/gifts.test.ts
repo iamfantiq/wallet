@@ -123,21 +123,21 @@ describe('using a gift', () => {
   it('a part payment leaves the booking unpaid by the exact rest', async () => {
     const g = await gift(1000);
     const s = await staff();
-    const ref = await booking(g.session, { priceCents: 2200 });
+    const ref = await booking(g.session, { court: '3X3', priceCents: 5000 });
     expect(
       await code(
         prepare(s, {
           source: { qr: g.qr },
           target: { bookingRef: ref },
-          amountCents: 2200,
+          amountCents: 5000,
           owner: { personMatches: true },
         }),
       ),
     ).toBe('INSUFFICIENT_BALANCE');
     const r = await pay(s, g.qr, ref, 1000);
-    expect(r.result.stillDueCents).toBe(1200);
+    expect(r.result.stillDueCents).toBe(4000);
     const b = (await bookingRow(ref))!;
-    expect([b.paidCents, b.priceCents, b.checkedInAt]).toEqual([1000, 2200, null]);
+    expect([b.paidCents, b.priceCents, b.checkedInAt]).toEqual([1000, 5000, null]);
   });
   it('refuses more than is due', async () => {
     const g = await gift(5000);

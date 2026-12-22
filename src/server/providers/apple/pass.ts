@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { PKPass } from 'passkit-generator';
-import { env } from '@/config/env';
+import { bookingUrl, env } from '@/config/env';
 import { unseal } from '@/lib/crypto';
 import { THEMES } from '@/lib/themes';
 import { centsToDecimal } from '@/lib/money';
@@ -138,7 +138,7 @@ export function buildApplePass({ pass, card, ownerName, qr, retired }: PassConte
           },
         ]
       : []),
-    { key: 'book', label: 'book', value: e.BOOKING_URL },
+    { key: 'book', label: 'book', value: bookingUrl(card.row.locale) },
     { key: 'help', label: 'support', value: e.SUPPORT_URL },
     { key: 'terms', label: 'terms', value: gift ? 'gift_terms' : 'membership_terms' },
   );

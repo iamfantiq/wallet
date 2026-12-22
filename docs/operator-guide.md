@@ -4,7 +4,7 @@ Button names are given as they appear on screen, Latvian first.
 
 ## Five-minute walkthrough
 
-Use a test environment. A black bar at the top says "Testa vide". On your own computer the emails appear at `/dev/mail`.
+Use a test environment. A bar at the top says "Testa vide". On your own computer the emails appear at `/dev/mail`.
 To add the card to a real iPhone you need HTTPS and Apple's certificate, see [setup](setup.md#apple-wallet). Without
 them, use the QR code on the card page.
 
@@ -34,7 +34,7 @@ them, use the QR code on the card page.
 
 ## At the desk
 
-- Scanning never deducts. Only the orange button does.
+- Scanning never deducts. Only the large lime button does.
 - **Membership:** compare the full name on the screen with the person.
 - **Gift:** if the booking is not the owner's own, ask for the code from their card page, or email them one.
 - **No camera or no phone:** find the card by number, name or email. A code from the owner is then always needed. Never

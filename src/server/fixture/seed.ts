@@ -2,11 +2,11 @@ import type { Tx } from '../db';
 import { one } from '../db';
 import { addDays, dayStart, localDate } from '@/lib/time';
 
-/** Reference catalogue from the brief. Invented people only. Local use. */
+/** Reference catalogue as published on proballer.lv in December 2026. Invented people only. Local use. */
 export async function seedCatalogue(tx: Tx) {
   await tx.query(`insert into fixture.products (code, name_lv, name_en, price_cents, visits, minutes, courts, validity_days, theme) values
-    ('base-m','Base M','Base M',12000,8,60,'{M}',60,'silver'),
-    ('base-xl','Base XL','Base XL',17500,8,60,'{XL}',60,'platinum'),
+    ('base-m','Bāzes M','Base M',12000,8,60,'{M}',60,'silver'),
+    ('base-xl','Bāzes XL','Base XL',17500,8,60,'{XL}',60,'platinum'),
     ('pro','Pro','Pro',30000,20,90,'{M,XL}',90,'black') on conflict do nothing`);
 }
 export async function seedStaff(tx: Tx, venue: string) {
@@ -33,7 +33,7 @@ export async function addBooking(
   b: {
     ref: string;
     customerRef: string;
-    court?: 'M' | 'XL';
+    court?: 'M' | 'XL' | '3X3';
     hour?: number;
     minutes?: number;
     priceCents?: number;

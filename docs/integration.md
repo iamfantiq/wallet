@@ -55,22 +55,33 @@ booking payments are not affected. If a Stripe webhook route already exists, kee
 
 ## Look and feel
 
-The ProBaller site could not be opened while this was built. Colours and font sit at the top of `src/app/globals.css`.
-Card colours are in `src/lib/themes.ts`. The pass images in `assets/pass` are placeholders: replace them with the real
-logo at the same sizes.
+Colours, font and logo follow proballer.lv as seen in December 2026: background `#212121`, lime `#c8f902`, the Sora font
+and the white logo. The values sit at the top of `src/app/globals.css`, card colours in `src/lib/themes.ts`. The pass
+images are made from the site's logo and app icon with `npm run assets`.
 
-## Assumptions to confirm
+The public site is a Next.js App Router project with pages under `[locale]`, like this module, so the pages can move there
+without a framework change. Its source code and booking database were not available.
 
-These came from the brief or were chosen because nothing else was available.
+## Business rules
 
-| Topic              | Current behaviour                                                                                                               |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| Catalogue          | Base M €120, 8 × 60 min, M court, 60 days. Base XL €175, 8 × 60 min, XL court, 60 days. Pro €300, 20 × 90 min, M or XL, 90 days |
-| Validity           | The first day counts, so a 60-day card started on 1 March is valid through 29 April                                             |
-| Check-in           | Only for bookings on the same day in Riga                                                                                       |
-| Shorter booking    | A 60-minute booking uses one full Pro visit                                                                                     |
-| Pro on an XL court | Needs the booking to be marked as offered. Otherwise a manager decides                                                          |
-| Group training     | Never settled automatically, because its credit and surcharge rules are not known here                                          |
-| Unused visits      | Stay with the old period after a renewal                                                                                        |
-| Early renewal      | Refused while periods overlap. `RENEW_WHEN_EXHAUSTED=true` allows it once all visits are used                                   |
-| Gift limits        | €10 to €500 in whole euros, no expiry. The operator must approve these and the terms                                            |
+### Confirmed on proballer.lv
+
+| Topic              | Published rule                                                                                                           | Behaviour here                                                                                                   |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Catalogue          | Base M €120, 8 × 1 h, M court, 60 days. Base XL €175, 8 × 1 h, XL court, 60 days. Pro €300, 20 × 1.5 h, M court, 90 days | The same, in the local stand-in only                                                                             |
+| Pro on an XL court | Possible if the court is available                                                                                       | Needs the booking to be marked as offered. Otherwise a manager decides                                           |
+| Personal use       | Only the named person may use it. Friends on the court cost nothing extra                                                | Staff confirm the person. One visit per booking                                                                  |
+| Group training     | Counts as €15, the member can pay the difference                                                                         | Not settled automatically: it is not published how visits are counted. Staff see the €15 rule and call a manager |
+| 3x3 court          | Sold separately, not part of any membership                                                                              | A membership is refused, a gift can pay                                                                          |
+| Cancellation       | Free up to 24 hours before, 50% of the price up to 2 hours before, otherwise 100%                                        | Left to the booking system. It is not published whether a visit is returned                                      |
+
+### Assumptions to confirm
+
+| Topic           | Current behaviour                                                                             |
+| --------------- | --------------------------------------------------------------------------------------------- |
+| Validity        | The first day counts, so a 60-day card started on 1 March is valid through 29 April           |
+| Check-in        | Only for bookings on the same day in Riga                                                     |
+| Shorter booking | A 60-minute booking uses one full Pro visit                                                   |
+| Unused visits   | Stay with the old period after a renewal                                                      |
+| Early renewal   | Refused while periods overlap. `RENEW_WHEN_EXHAUSTED=true` allows it once all visits are used |
+| Gift limits     | €10 to €500 in whole euros, no expiry. The operator must approve these and the terms          |

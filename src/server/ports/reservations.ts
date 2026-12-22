@@ -7,7 +7,8 @@ import type { Tx } from '../db';
  * Every mutating call receives the caller's transaction. An implementation in the same database must
  * use it. One that talks to another service must be idempotent on the reference it is given.
  */
-export type Court = 'M' | 'XL';
+/** The 3x3 court is bookable, and a gift can pay for it, but no membership covers it. */
+export type Court = 'M' | 'XL' | '3X3';
 export type Lang = 'lv' | 'en';
 
 export interface Customer {

@@ -26,11 +26,8 @@ export function PassCard(p: {
         <circle cx="184" cy="100" r="7" />
       </svg>
       <div className="head">
-        <span>
-          PROBALLER
-          <br />
-          ARENA
-        </span>
+        {/* eslint-disable-next-line @next/next/no-img-element -- a small static vector needs no optimiser */}
+        <img src={`/brand/logo-${c.foreground === '#ffffff' ? 'white' : 'dark'}.svg`} alt="ProBaller" />
         <span className="plan">{p.plan}</span>
       </div>
       <div>

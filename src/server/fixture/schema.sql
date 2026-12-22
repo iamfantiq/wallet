@@ -39,7 +39,7 @@ create table if not exists fixture.bookings (
   ref text primary key,
   venue_id text not null,
   customer_ref text not null references fixture.customers (ref),
-  court text not null check (court in ('M','XL')),
+  court text not null check (court in ('M','XL','3X3')),
   court_name text not null,
   xl_offered_to_pro boolean not null default false,
   kind text not null default 'court' check (kind in ('court','group_training')),

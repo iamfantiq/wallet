@@ -221,6 +221,7 @@ describe('reception', () => {
     const tryIt = async (b: string) =>
       code(prepare(s, { source: { qr: m.qr }, target: { bookingRef: b }, owner: attest }));
     expect(await tryIt(await booking(m.session, { court: 'XL' }))).toBe('WRONG_COURT');
+    expect(await tryIt(await booking(m.session, { court: '3X3' }))).toBe('WRONG_COURT');
     expect(await tryIt(await booking(m.session, { minutes: 90 }))).toBe('WRONG_DURATION');
     expect(await tryIt(await booking(m.session, { kind: 'group_training' }))).toBe('NEEDS_REVIEW');
     expect(await tryIt(await booking(m.session, { dayOffset: 1 }))).toBe('NOT_ALLOWED_NOW');

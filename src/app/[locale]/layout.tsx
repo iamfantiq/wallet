@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { MainNav, SignOut } from '@/components/session';
-import { env } from '@/config/env';
+import { bookingUrl, env } from '@/config/env';
 import { currentCustomer, currentStaff } from '@/server/http';
 import { page } from '@/server/page';
 
@@ -24,7 +24,8 @@ export default async function Layout({
       <header className="top">
         <div className="top-in">
           <Link className="brand" href={`/${l}/cards`}>
-            PROBALLER ARENA
+            {/* eslint-disable-next-line @next/next/no-img-element -- a small static vector needs no optimiser */}
+            <img src="/brand/logo-white.svg" alt="ProBaller Arena" />
           </Link>
           <MainNav
             label={t.nav.menu}
@@ -34,7 +35,7 @@ export default async function Layout({
               ...(staff ? [{ href: `/${l}/admin/cards`, label: t.admin.title }] : []),
             ]}
           >
-            <a href={env().BOOKING_URL}>{t.nav.book}</a>
+            <a href={bookingUrl(l)}>{t.nav.book}</a>
           </MainNav>
           {customer && <SignOut kind="customer" label={t.nav.signOut} to={`/${l}/login`} />}
         </div>

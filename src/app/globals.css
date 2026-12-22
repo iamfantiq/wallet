@@ -1,19 +1,24 @@
-/* Re-skin here: when this module moves into the ProBaller site, point these at the site's own tokens. */
+/* Colours, font and radius as on proballer.lv. Inside that site, point these at its own tokens. */
 :root {
-  --ink: #15161a;
-  --ink-2: #4b4e57;
-  --paper: #f1f2f4;
-  --surface: #ffffff;
-  --line: #d3d5db;
-  --accent: #f26a1b;
-  --accent-ink: #b1430a;
-  --good: #17663b;
-  --good-bg: #e3f3e9;
-  --bad: #a3201b;
-  --bad-bg: #fbe9e7;
-  --warn-bg: #fdf0dc;
-  --font: 'Inter', ui-sans-serif, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --radius: 10px;
+  color-scheme: dark;
+  --ink: #ffffff;
+  --ink-2: #b4b4b4;
+  --paper: #212121;
+  --surface: #292929;
+  --raised: #363636;
+  --line: #444444;
+  --field: #8a8a8a;
+  --accent: #c8f902;
+  --accent-hover: #d5ff5f;
+  --on-accent: #212121;
+  --good: #7fe0a3;
+  --good-bg: #173626;
+  --bad: #ff9d95;
+  --bad-bg: #42201e;
+  --warn: #ffd58a;
+  --warn-bg: #3b2f18;
+  --font: 'Sora Variable', ui-sans-serif, system-ui, sans-serif;
+  --radius: 8px;
 }
 * {
   box-sizing: border-box;
@@ -45,7 +50,7 @@ h1 {
   font-size: clamp(1.75rem, 5vw, 2.5rem);
   line-height: 1.1;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  text-transform: uppercase;
   text-wrap: balance;
 }
 h2 {
@@ -60,6 +65,12 @@ h3 {
 a {
   color: inherit;
   text-underline-offset: 3px;
+}
+a:has(> .pass) {
+  text-decoration: none;
+}
+h1.person {
+  text-transform: none;
 }
 button,
 input,
@@ -94,8 +105,8 @@ textarea {
   position: absolute;
   left: 12px;
   top: -60px;
-  background: var(--ink);
-  color: #fff;
+  background: var(--accent);
+  color: var(--on-accent);
   padding: 12px 16px;
   z-index: 10;
 }
@@ -104,8 +115,8 @@ textarea {
 }
 
 .testbar {
-  background: var(--ink);
-  color: #fff;
+  background: var(--warn-bg);
+  color: var(--warn);
   text-align: center;
   font-size: 0.8125rem;
   padding: 6px 16px;
@@ -125,10 +136,14 @@ textarea {
   min-height: 60px;
 }
 .brand {
-  font-weight: 850;
-  letter-spacing: 0.02em;
-  text-decoration: none;
-  line-height: 44px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.brand img {
+  display: block;
+  width: 140px;
+  height: 28px;
 }
 .top nav {
   display: flex;
@@ -222,24 +237,25 @@ main {
   text-align: center;
 }
 .btn:hover {
-  background: #eceef1;
+  background: var(--raised);
 }
 .btn.primary {
-  background: var(--ink);
-  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
 }
 .btn.primary:hover {
-  background: #2c2e36;
+  background: var(--accent-hover);
 }
 .btn.go {
   background: var(--accent);
   border-color: var(--accent);
-  color: var(--ink);
+  color: var(--on-accent);
   font-size: 1.125rem;
   min-height: 60px;
 }
 .btn.go:hover {
-  background: #ff7d31;
+  background: var(--accent-hover);
 }
 .btn.danger {
   border-color: var(--bad);
@@ -271,7 +287,7 @@ legend {
   width: 100%;
   min-height: 48px;
   padding: 10px 12px;
-  border: 1.5px solid #8b8e98;
+  border: 1.5px solid var(--field);
   border-radius: 8px;
   background: var(--surface);
   font-size: 1rem;
@@ -324,7 +340,7 @@ legend {
   min-height: 52px;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid #8b8e98;
+  border: 1.5px solid var(--field);
   border-radius: 8px;
   background: var(--surface);
   font-weight: 700;
@@ -332,8 +348,8 @@ legend {
   text-align: center;
 }
 .opt input:checked + span {
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 1.5px var(--ink);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1.5px var(--accent);
 }
 .opt input:focus-visible + span {
   outline: 3px solid var(--accent);
@@ -347,7 +363,7 @@ legend {
   flex: none;
   min-height: 0;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--field);
   display: inline-block;
 }
 .check {
@@ -364,26 +380,26 @@ legend {
   height: 24px;
   margin: 0;
   flex: none;
-  accent-color: var(--ink);
+  accent-color: var(--accent);
 }
 
 .note {
   border-radius: 8px;
   padding: 12px 14px;
-  background: #e8eaee;
+  background: var(--raised);
   overflow-wrap: anywhere;
 }
 .note.bad {
   background: var(--bad-bg);
-  color: #6d1512;
+  color: var(--bad);
 }
 .note.good {
   background: var(--good-bg);
-  color: #0f4527;
+  color: var(--good);
 }
 .note.warn {
   background: var(--warn-bg);
-  color: #573707;
+  color: var(--warn);
 }
 .status {
   display: inline-flex;
@@ -453,6 +469,11 @@ legend {
   font-size: 0.8125rem;
   line-height: 1.2;
 }
+.pass .head img {
+  display: block;
+  width: 110px;
+  height: 22px;
+}
 .pass .plan {
   text-align: right;
   overflow-wrap: anywhere;
@@ -461,7 +482,7 @@ legend {
   font-weight: 850;
   font-size: clamp(2.5rem, 19cqw, 4.75rem);
   line-height: 0.95;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.05em;
 }
 .pass .big small {
   font-size: 0.34em;
@@ -645,8 +666,8 @@ th.r {
   align-items: flex-start;
 }
 .choice:has(input:checked) {
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--ink);
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
 }
 .choice:has(input:disabled) {
   cursor: default;
@@ -656,7 +677,7 @@ th.r {
   width: 22px;
   height: 22px;
   margin: 1px 0 0;
-  accent-color: var(--ink);
+  accent-color: var(--accent);
   flex: none;
 }
 .choice > span {

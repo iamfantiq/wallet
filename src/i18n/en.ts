@@ -454,7 +454,8 @@ export const en: Dictionary = {
     NETWORK: 'No connection. Check your internet.',
   },
   reasons: {
-    group_training: 'Group training: a manager must work out the credit and surcharge.',
+    group_training:
+      'Group training: the membership covers €15 and the member pays the difference. A manager settles it.',
     xl_availability: 'A manager must approve an XL court with a Pro card.',
     already_paid: 'The booking is already partly or fully paid.',
     other_day: 'The booking is not for today.',

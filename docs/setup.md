@@ -38,7 +38,8 @@ npm run staff -- add --email <email> --name "<name>" --role reception
 
 ## Apple Wallet
 
-You need an Apple Developer Program membership held by the company that runs the arena.
+You need an Apple Developer Program membership held by the company that runs the arena. The website names SIA RMF as the
+operator.
 
 1. In **Certificates, Identifiers & Profiles**, open **Identifiers** and register two **Pass Type IDs**, for example
    `pass.lv.proballer.member` and `pass.lv.proballer.gift`. Use separate ones for staging, for example with `.test` at
@@ -74,7 +75,7 @@ You need an Apple Developer Program membership held by the company that runs the
    `APPLE_SIGNING_MODE=live` and `FEATURE_APPLE_WALLET=true`.
 7. Set `APPLE_APNS_ENABLED=true` to push updates. Apple sends pass updates only through its production push service, also
    for staging passes. The server needs outgoing HTTP/2 to `api.push.apple.com:443`.
-8. Put Apple's badge files in `public/badges` (see the note there) and the real logo in `assets/pass`.
+8. Put Apple's badge files in `public/badges` (see the note there).
 
 `APP_BASE_URL` goes into every pass as its update address. Changing it later breaks updates for passes already installed.
 
@@ -101,12 +102,13 @@ cards are not affected.
    file) and `FEATURE_GOOGLE_WALLET=true`. Use another `GOOGLE_CLASS_SUFFIX` per environment.
 6. Put Google's button files in `public/badges`.
 
-Field names come from Google's published client library. No call to Google has been made yet, so save one membership and
-one gift with a test account first.
+Field names, the gym membership type and the review status were checked against Google's reference in December 2026. No call
+to Google has been made yet, so save one membership and one gift with a test account first.
 
 ## Stripe
 
-Use the Stripe account of the company that sells ProBaller gifts. Confirm with accounting that it is the right one.
+Use the Stripe account of the company that sells ProBaller gifts. The website names SIA RMF. Confirm with accounting that
+this is the right account, and do not borrow one from another business.
 
 1. Stay in test mode. Create a restricted key that may write Checkout Sessions and read PaymentIntents and Charges.
 2. Add a webhook endpoint `https://<your address>/api/webhooks/stripe` with these events:

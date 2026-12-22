@@ -27,9 +27,9 @@ function render(locale: Lang, b: Body): { subject: string; html: string; text: s
 <div style="font-weight:800;letter-spacing:.04em;font-size:14px;margin-bottom:22px">PROBALLER ARENA</div>
 <h1 style="font-size:24px;line-height:1.2;margin:0 0 16px">${esc(b.title)}</h1>
 ${b.lines.map(p).join('\n')}
-${b.quote ? `<blockquote style="margin:0 0 18px;padding:12px 16px;border-left:4px solid #f26a1b;background:#faf6f2;white-space:pre-wrap;font-size:16px;line-height:1.5">${esc(b.quote)}</blockquote>` : ''}
+${b.quote ? `<blockquote style="margin:0 0 18px;padding:12px 16px;border-left:4px solid #c8f902;background:#f7f9ee;white-space:pre-wrap;font-size:16px;line-height:1.5">${esc(b.quote)}</blockquote>` : ''}
 ${b.code ? `<p style="margin:0 0 18px;font-size:34px;font-weight:800;letter-spacing:.18em;font-family:ui-monospace,Menlo,monospace">${esc(b.code)}</p>` : ''}
-${b.button ? `<p style="margin:22px 0"><a href="${esc(b.button.url)}" style="display:inline-block;background:#15161a;color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:10px">${esc(b.button.label)}</a></p>` : ''}
+${b.button ? `<p style="margin:22px 0"><a href="${esc(b.button.url)}" style="display:inline-block;background:#c8f902;color:#212121;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:8px">${esc(b.button.label)}</a></p>` : ''}
 ${b.after ? p(b.after) : ''}
 </div><p style="font-size:13px;color:#5c5e66;padding:0 8px">${esc(foot)}</p></div></body></html>`;
   const text = [

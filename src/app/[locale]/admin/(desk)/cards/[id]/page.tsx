@@ -31,7 +31,7 @@ export default async function CardDetail({ params }: { params: Promise<{ locale:
   return (
     <div className="two">
       <div className="stack">
-        <h1>{c.holder?.name ?? c.number}</h1>
+        <h1 className="person">{c.holder?.name ?? c.number}</h1>
         <PassCard
           t={t}
           l={l}

@@ -317,7 +317,7 @@ function CardView(p: {
   const possible = bookings.filter((b) => b.action);
   const [target, setTarget] = useState(possible.length === 1 ? possible[0]!.ref : possible.length ? '' : DESK);
   const booking = bookings.find((b) => b.ref === target);
-  const [court, setCourt] = useState<'M' | 'XL'>(card.product.courts?.[0] ?? 'M');
+  const [court, setCourt] = useState<'M' | 'XL' | '3X3'>(card.product.courts?.[0] ?? 'M');
   const [minutes, setMinutes] = useState('60');
   const [what, setWhat] = useState('');
   const [saleAmount, setSaleAmount] = useState('');
@@ -370,7 +370,7 @@ function CardView(p: {
     <>
       <div className="panel stack">
         <div className="row between">
-          <h1>{p.data.nameToCheck ?? owner?.name ?? card.number}</h1>
+          <h1 className="person">{p.data.nameToCheck ?? owner?.name ?? card.number}</h1>
           <Status value={card.status} t={t} />
         </div>
         <dl className="dl">

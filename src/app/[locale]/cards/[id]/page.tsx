@@ -5,7 +5,7 @@ import { notFound, redirect } from 'next/navigation';
 import { OwnerCode, QrView, ReportLost, WalletButtons } from '@/components/card-actions';
 import { PassCard } from '@/components/pass';
 import { Notice, Status } from '@/components/ui';
-import { env } from '@/config/env';
+import { bookingUrl, env } from '@/config/env';
 import { formatDate, formatDateTime, formatEuros, formatLastDay } from '@/i18n/format';
 import { myCard, orNull } from '@/server/cards/queries';
 import { currentCustomer } from '@/server/http';
@@ -64,7 +64,7 @@ export default async function CardPage({
             failed={(await searchParams).wallet === 'failed'}
           />
         )}
-        <a className="btn go wide" href={env().BOOKING_URL}>
+        <a className="btn go wide" href={bookingUrl(l)}>
           {t.nav.book}
         </a>
       </div>

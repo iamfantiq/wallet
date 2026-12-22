@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { JWT } from 'google-auth-library';
 import { importPKCS8, SignJWT } from 'jose';
-import { env } from '@/config/env';
+import { bookingUrl, env } from '@/config/env';
 import { fail } from '@/lib/errors';
 import { log } from '@/lib/log';
 import { THEMES } from '@/lib/themes';
@@ -57,7 +57,7 @@ const classId = (gift: boolean) =>
 
 export function googleClass(gift: boolean): object {
   const id = classId(gift);
-  const links = { uris: [{ uri: env().BOOKING_URL, description: TEXT.en.book, id: 'book' }] };
+  const links = { uris: [{ uri: bookingUrl('lv'), description: TEXT.en.book, id: 'book' }] };
   return gift
     ? {
         id,

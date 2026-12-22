@@ -1,7 +1,7 @@
 import { fail } from '@/lib/errors';
 import { many, maybe, one, type Tx } from '../db';
 import { reservations } from '../reservations';
-import type { Lang, Product } from '../ports/reservations';
+import type { Court, Lang, Product } from '../ports/reservations';
 
 export type CardType = 'membership' | 'gift';
 export type Unit = 'visit' | 'eur_cent';
@@ -14,7 +14,7 @@ export interface ProductSnapshot {
   name: Record<Lang, string>;
   theme: 'silver' | 'platinum' | 'black' | 'orange' | 'night' | 'court';
   minutes?: number;
-  courts?: ('M' | 'XL')[];
+  courts?: Court[];
 }
 export interface CardRow {
   id: string;

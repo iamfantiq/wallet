@@ -453,7 +453,7 @@ export const lv = {
     NETWORK: 'Nav savienojuma. Pārbaudiet internetu.',
   },
   reasons: {
-    group_training: 'Grupu treniņš: kredīts un piemaksa jāaprēķina vadītājam.',
+    group_training: 'Grupu treniņš: abonements sedz 15 €, starpība jāpiemaksā. Noformē vadītājs.',
     xl_availability: 'XL laukums ar Pro karti jāapstiprina vadītājam.',
     already_paid: 'Rezervācija jau ir daļēji vai pilnībā apmaksāta.',
     other_day: 'Rezervācija nav šodien.',
