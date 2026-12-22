@@ -11,13 +11,20 @@ export const GET = route(async (req, p) => {
   try {
     const pass = await applePassFor(await needCustomer(), id);
     return new Response(new Uint8Array(pass), {
-      headers: { ...PRIVATE_HEADERS, 'Content-Type': APPLE_MIME, 'Content-Disposition': 'inline; filename="proballer.pkpass"' },
+      headers: {
+        ...PRIVATE_HEADERS,
+        'Content-Type': APPLE_MIME,
+        'Content-Disposition': 'inline; filename="proballer.pkpass"',
+      },
     });
   } catch (e) {
     // Someone who tapped the button gets the card page with an explanation, not a page of JSON.
     if (!req.headers.get('accept')?.includes('text/html')) throw e;
     if (!(e instanceof AppError)) log.error('apple pass could not be built', { stage: safeError(e) });
     const l = req.nextUrl.searchParams.get('l') === 'en' ? 'en' : 'lv';
-    return NextResponse.redirect(`${env().APP_BASE_URL}/${l}/cards/${id}?wallet=failed`, { status: 303, headers: PRIVATE_HEADERS });
+    return NextResponse.redirect(`${env().APP_BASE_URL}/${l}/cards/${id}?wallet=failed`, {
+      status: 303,
+      headers: PRIVATE_HEADERS,
+    });
   }
 });
