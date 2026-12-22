@@ -105,6 +105,8 @@ const schema = z.object({
   SMTP_URL: opt,
 
   JOB_RUNNER_SECRET: opt,
+  // Closes a hosted test site to strangers. Wallet, webhooks and jobs keep their own authentication.
+  SITE_PASSWORD: z.string().min(12).optional(),
 });
 
 export type Env = z.infer<typeof schema>;

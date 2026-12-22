@@ -4,6 +4,13 @@ Every switch is off by default. The server refuses to start when a switch is on 
 names the setting. All settings with short notes are in `.env.example`. Keep real values in the hosting platform's secret
 store, never in the repository or in a chat.
 
+## Hosted test site
+
+The test inbox at `/dev/mail` shows every sign-in code, so a hosted test site must be closed to strangers. Set
+`SITE_PASSWORD` (at least 12 characters). The browser asks for it once, and any user name works. Apple Wallet, Stripe and the
+scheduler are let through to their own routes only, where they have to authenticate themselves. A sign-in in front of the
+whole site, such as Vercel's, blocks those callers too, so cards in Wallet would not update.
+
 ## Base settings
 
 | Setting                                    | Value                                                                              |
