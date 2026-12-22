@@ -17,4 +17,6 @@ playwright-report
 *.cer
 *.csr
 *.pkpass
+# The download route's folder has that ending too, and it is source code
+!src/app/**/apple.pkpass/
 service-account*.json
