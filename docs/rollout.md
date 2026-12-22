@@ -15,18 +15,23 @@ Move on only when the stage before has run without open findings in `npm run rec
 
 ## What was tested, and how
 
-| Area                                               | Evidence                                                      | Real service used |
-| -------------------------------------------------- | ------------------------------------------------------------- | ----------------- |
-| Rules, balances, races, reversals, claims, refunds | Automated tests on a real local PostgreSQL                    | No                |
-| Pages, scanner, phone sizes, accessibility rules   | Automated browser tests in Chromium with a video as camera    | No                |
-| Apple pass bundle and signature                    | Built and checked with OpenSSL against a **test** certificate | **No**            |
-| Apple update service and push client               | Requests as Apple documents them, push to a local server      | **No**            |
-| Google Wallet                                      | Objects checked against an in-memory stand-in                 | **No**            |
-| Stripe                                             | Signed events and lookups against a local server              | **No**            |
-| Email                                              | Local sink only                                               | **No**            |
-| Booking system                                     | Local stand-in                                                | **No**            |
+| Area                                               | Evidence                                                         | Real service used   |
+| -------------------------------------------------- | ---------------------------------------------------------------- | ------------------- |
+| Rules, balances, races, reversals, claims, refunds | Automated tests on a real local PostgreSQL                       | No                  |
+| Pages, scanner, phone sizes, accessibility rules   | Automated browser tests in Chromium with a video as camera       | No                  |
+| Apple pass bundle and signature                    | Checked with OpenSSL, and one membership pass added to an iPhone | Yes, test pass type |
+| Apple update service and push client               | Requests as Apple documents them, push to a local server         | **No**              |
+| Google Wallet                                      | Objects checked against an in-memory stand-in                    | **No**              |
+| Stripe                                             | Signed events and lookups against a local server                 | **No**              |
+| Email                                              | Local sink only                                                  | **No**              |
+| Booking system                                     | Local stand-in                                                   | **No**              |
 
 A pass with a test signature does not prove that Apple Wallet accepts it.
+
+**First real device test, 22 December 2026, reported by the operator on the hosted test site:** one membership pass, signed
+with a real Apple certificate for the test type `pass.lv.proballer.test`, was added to an iPhone, and a visit was deducted
+with the scanner. Phone model and iOS version were not recorded. Not yet tried: gift passes, automatic updates, Apple Watch,
+Android and everything else in the checklist.
 
 ## The 24 acceptance scenarios
 
@@ -46,7 +51,7 @@ Scenario 22 was checked against the local stand-in only. ProBaller's own booking
 
 ## Release checklist
 
-Nothing here has been done yet. Write the date, device and tester next to each line.
+Only the first device test above has been done, and none of these lines is complete yet. Write the date, device and tester next to each line.
 
 **iPhone, with the real certificate**
 
