@@ -11,6 +11,9 @@ export const en: Dictionary = {
     skip: 'Skip to content',
   },
   test: 'Test environment. Cards, payments and emails are not real.',
+  testInbox: 'Open the test inbox',
+  testLogin:
+    'No emails are sent in the test environment. Use one of these addresses and pick up the code in the test inbox.',
   common: {
     loading: 'Loading…',
     retry: 'Try again',

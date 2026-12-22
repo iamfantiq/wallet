@@ -121,6 +121,9 @@ textarea {
   font-size: 0.8125rem;
   padding: 6px 16px;
 }
+.testbar a {
+  display: inline-block;
+}
 .top {
   background: var(--surface);
   border-bottom: 1px solid var(--line);

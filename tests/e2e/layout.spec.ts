@@ -44,6 +44,16 @@ test('staff pages fit and are accessible', async ({ browser }) => {
   ] as const)
     await check(page, path, shot);
 });
+test('the test site says where sign-in codes are', async ({ page }) => {
+  for (const [path, email] of [
+    ['/lv/login', 'anna@example.test'],
+    ['/lv/admin/login', 'manager@example.test'],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.locator('.note')).toContainText(email);
+    await expect(page.locator('.note a')).toHaveAttribute('href', '/dev/mail');
+  }
+});
 test('works with the keyboard alone', async ({ browser }) => {
   const page = await person(browser, { ...PHONE, isMobile: false });
   await page.goto('/en/gifts');

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { MainNav, SignOut } from '@/components/session';
+import { TestInboxLink } from '@/components/test-help';
 import { bookingUrl, env } from '@/config/env';
 import { currentCustomer, currentStaff } from '@/server/http';
 import { page } from '@/server/page';
@@ -20,7 +21,12 @@ export default async function Layout({
       <a className="skip" href="#main">
         {t.nav.skip}
       </a>
-      {env().APP_ENV !== 'production' && <div className="testbar">{t.test}</div>}
+      {env().APP_ENV !== 'production' && (
+        <div className="testbar">
+          {t.test}
+          <TestInboxLink t={t} />
+        </div>
+      )}
       <header className="top">
         <div className="top-in">
           <Link className="brand" href={`/${l}/cards`}>

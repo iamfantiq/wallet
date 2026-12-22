@@ -9,6 +9,8 @@ export const lv = {
     skip: 'Pāriet uz saturu',
   },
   test: 'Testa vide. Kartes, maksājumi un e-pasti nav īsti.',
+  testInbox: 'Atvērt testa pastkasti',
+  testLogin: 'Testa vidē e-pasti netiek sūtīti. Izmantojiet kādu no šīm adresēm un paņemiet kodu testa pastkastē.',
   common: {
     loading: 'Ielādē…',
     retry: 'Mēģināt vēlreiz',
